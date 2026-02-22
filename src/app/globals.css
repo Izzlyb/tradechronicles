@@ -1,26 +1,224 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─────────────────────────────────────────────────────────────────────
+   LIGHT MODE  —  "Alpine" — barely-blue-tinted white, electric blue accent
+   ───────────────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+
+  /* Surfaces */
+  --background:         oklch(0.979 0.005 248);   /* near-white with blue whisper */
+  --foreground:         oklch(0.150 0.026 248);   /* deep navy text */
+  --card:               oklch(1     0     0  );   /* pure white cards  */
+  --card-foreground:    oklch(0.150 0.026 248);
+  --popover:            oklch(1     0     0  );
+  --popover-foreground: oklch(0.150 0.026 248);
+
+  /* Brand */
+  --primary:            oklch(0.520 0.220 264);   /* electric blue  */
+  --primary-foreground: oklch(0.985 0     0  );
+
+  /* Neutral surfaces */
+  --secondary:          oklch(0.945 0.014 248);
+  --secondary-foreground: oklch(0.150 0.026 248);
+  --muted:              oklch(0.945 0.014 248);
+  --muted-foreground:   oklch(0.505 0.025 248);
+  --accent:             oklch(0.930 0.018 264);   /* tinted blue accent bg */
+  --accent-foreground:  oklch(0.520 0.220 264);   /* blue text on accent */
+
+  /* Status */
+  --destructive:        oklch(0.577 0.245 27.325);
+
+  /* Chrome */
+  --border:             oklch(0.886 0.016 248);
+  --input:              oklch(0.886 0.016 248);
+  --ring:               oklch(0.520 0.220 264);
+
+  /* Chart — financial-grade palette */
+  --chart-1:            oklch(0.545 0.240 264);   /* primary blue   */
+  --chart-2:            oklch(0.640 0.170 162);   /* emerald green  */
+  --chart-3:            oklch(0.780 0.160 75 );   /* gold / amber   */
+  --chart-4:            oklch(0.610 0.195 300);   /* violet         */
+  --chart-5:            oklch(0.600 0.225 25 );   /* loss red       */
+
+  /* Sidebar */
+  --sidebar:                     oklch(0.971 0.009 248);
+  --sidebar-foreground:          oklch(0.150 0.026 248);
+  --sidebar-primary:             oklch(0.520 0.220 264);
+  --sidebar-primary-foreground:  oklch(0.985 0     0  );
+  --sidebar-accent:              oklch(0.930 0.018 264);
+  --sidebar-accent-foreground:   oklch(0.520 0.220 264);
+  --sidebar-border:              oklch(0.886 0.016 248);
+  --sidebar-ring:                oklch(0.520 0.220 264);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   DARK MODE  —  "Midnight" — deep-navy terminal, three-layer depth
+   ───────────────────────────────────────────────────────────────────── */
+.dark {
+  /* Layer 2 — main canvas */
+  --background:         oklch(0.112 0.020 255);   /* #0B1120 deep navy   */
+  --foreground:         oklch(0.942 0.008 248);   /* off-white           */
+
+  /* Layer 3 — elevated surfaces */
+  --card:               oklch(0.158 0.022 255);   /* #121828             */
+  --card-foreground:    oklch(0.942 0.008 248);
+  --popover:            oklch(0.165 0.023 255);
+  --popover-foreground: oklch(0.942 0.008 248);
+
+  /* Brand */
+  --primary:            oklch(0.606 0.240 264);   /* electric blue       */
+  --primary-foreground: oklch(0.985 0     0  );
+
+  /* Neutral surfaces */
+  --secondary:          oklch(0.214 0.028 255);   /* #1A2235             */
+  --secondary-foreground: oklch(0.942 0.008 248);
+  --muted:              oklch(0.214 0.028 255);
+  --muted-foreground:   oklch(0.592 0.028 248);   /* slate-blue-gray     */
+  --accent:             oklch(0.214 0.028 255);
+  --accent-foreground:  oklch(0.942 0.008 248);
+
+  /* Status */
+  --destructive:        oklch(0.650 0.220 25 );
+
+  /* Chrome */
+  --border:             oklch(1     0     0   / 9% );
+  --input:              oklch(1     0     0   / 11%);
+  --ring:               oklch(0.606 0.240 264);
+
+  /* Chart — brighter on dark background */
+  --chart-1:            oklch(0.606 0.240 264);   /* electric blue       */
+  --chart-2:            oklch(0.696 0.170 162);   /* bright emerald      */
+  --chart-3:            oklch(0.820 0.165 75 );   /* bright gold         */
+  --chart-4:            oklch(0.650 0.200 300);   /* bright violet       */
+  --chart-5:            oklch(0.650 0.225 25 );   /* bright red          */
+
+  /* Layer 1 — sidebar (deepest) */
+  --sidebar:                     oklch(0.088 0.018 255);   /* #070D1A     */
+  --sidebar-foreground:          oklch(0.872 0.012 248);
+  --sidebar-primary:             oklch(0.606 0.240 264);
+  --sidebar-primary-foreground:  oklch(0.985 0     0  );
+  --sidebar-accent:              oklch(0.158 0.022 255);
+  --sidebar-accent-foreground:   oklch(0.872 0.012 248);
+  --sidebar-border:              oklch(1     0     0   / 7%);
+  --sidebar-ring:                oklch(0.606 0.240 264);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   BASE LAYER
+   ───────────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+    /* Inter's recommended OpenType features for UI text */
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tabular numbers for all financial data */
+  input[type="number"],
+  td,
+  th,
+  .font-mono,
+  [class*="tabular"] {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Premium thin scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.65 0 0 / 0.25);
+    border-radius: 100px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 0.12);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.50 0 0 / 0.35);
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: oklch(1 0 0 / 0.22);
+  }
+
+  /* Heading refinement */
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+  }
+
+  /* Auth page background pattern */
+  .auth-bg {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(
+        ellipse 80% 60% at 50% -10%,
+        oklch(0.520 0.220 264 / 0.07) 0%,
+        transparent 70%
+      );
+  }
+  .dark .auth-bg {
+    background-image:
+      radial-gradient(
+        ellipse 80% 60% at 50% -10%,
+        oklch(0.606 0.240 264 / 0.12) 0%,
+        transparent 70%
+      );
+  }
 }
